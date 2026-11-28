@@ -1,3 +1,4 @@
+
 # Copyright (c) HashiCorp, Inc.
 # SPDX-License-Identifier: MPL-2.0
 
@@ -5,7 +6,7 @@ provider "aws" {
   region = var.region
 }
 
-# Filter out local zones, which are not currently supported 
+# Filter out local zones, which are not currently supported
 # with managed node groups
 data "aws_availability_zones" "available" {
   filter {
@@ -55,7 +56,8 @@ module "eks" {
   cluster_name    = local.cluster_name
   cluster_version = "1.36"
 
-  cluster_endpoint_public_access           = true
+  cluster_endpoint_public_access       = true
+  cluster_endpoint_public_access_cidrs = ["203.0.113.10/32"]
   enable_cluster_creator_admin_permissions = true
 
   cluster_addons = {
@@ -69,7 +71,6 @@ module "eks" {
 
   eks_managed_node_group_defaults = {
     ami_type = "AL2023_x86_64_STANDARD"
-
   }
 
   eks_managed_node_groups = {
@@ -95,8 +96,7 @@ module "eks" {
   }
 }
 
-
-# https://aws.amazon.com/blogs/containers/amazon-ebs-csi-driver-is-now-generally-available-in-amazon-eks-add-ons/ 
+# https://aws.amazon.com/blogs/containers/amazon-ebs-csi-driver-is-now-generally-available-in-amazon-eks-add-ons/
 data "aws_iam_policy" "ebs_csi_policy" {
   arn = "arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy"
 }
