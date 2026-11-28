@@ -56,6 +56,7 @@ module "eks" {
   cluster_version = "1.36"
 
   cluster_endpoint_public_access           = true
+  cluster_endpoint_public_access_cidrs     = ["0.0.0.0/0"]
   enable_cluster_creator_admin_permissions = true
 
   cluster_addons = {
